@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Acme Orchestrator{% endblock %}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+    <nav class="sidebar">
+        <a href="/" class="sidebar-brand">Acme Orchestrator</a>
+
+        <div class="sidebar-nav">
+            <div class="nav-header">Main</div>
+            <a href="/" class="nav-link {% if active_page == 'dashboard' %}active{% endif %}">Dashboard</a>
+            <a href="/agent" class="nav-link {% if active_page == 'agent' %}active{% endif %}">Agent Chat</a>
+
+            <div class="nav-header">Operations</div>
+            <a href="/ui/orders" class="nav-link {% if active_page == 'orders' %}active{% endif %}">Active Orders</a>
+            <a href="/ui/reference" class="nav-link {% if active_page == 'reference' %}active{% endif %}">Reference
+                Data</a>
+
+            <div class="nav-header">System</div>
+            <a href="/health" class="nav-link {% if active_page == 'health' %}active{% endif %}">Health Status</a>
+            <a href="/docs" class="nav-link" target="_blank">API Documentation</a>
+        </div>
+    </nav>
+
+    <div class="main-wrapper">
+        {% block content %}{% endblock %}
+
+        <footer class="footer">
+            <p>Acme Supply Chain Orchestrator • Enterprise Backend v1.0</p>
+        </footer>
+    </div>
+</body>
+
+</html>

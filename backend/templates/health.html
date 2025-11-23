@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}System Health - Acme Orchestrator{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">System Health</h1>
+    <p class="page-subtitle">Operational status of backend services</p>
+</div>
+
+<div class="grid">
+    <div class="card">
+        <h3>API Status</h3>
+        <div style="display: flex; align-items: center; gap: 10px; margin-top: 10px;">
+            <span class="badge badge-low" style="font-size: 1rem; padding: 8px 16px;">ONLINE</span>
+            <p>System is functioning normally.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Services</h3>
+        <ul style="list-style: none; padding: 0; margin: 10px 0 0 0;">
+            <li style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #eee;">
+                <span>Risk Engine</span>
+                <span style="color: var(--primary-color);">Active</span>
+            </li>
+            <li style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #eee;">
+                <span>Policy Engine</span>
+                <span style="color: var(--primary-color);">Active</span>
+            </li>
+            <li style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #eee;">
+                <span>LLM Client</span>
+                <span style="color: var(--primary-color);">Mocked</span>
+            </li>
+        </ul>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acme Supply Chain Orchestrator - Agentic AI</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body class="landing-body">
+
+    <!-- [A] Top Navigation -->
+    <nav class="landing-nav">
+        <a href="#" class="landing-logo">AcmeOrchestrator</a>
+        <div class="landing-links">
+            <a href="#overview" class="landing-link">Overview</a>
+            <a href="#demo" class="landing-link">Live Demo</a>
+            <a href="#how-it-works" class="landing-link">How It Works</a>
+            <a href="#architecture" class="landing-link">Architecture</a>
+            <span style="border-left: 1px solid rgba(255,255,255,0.2); height: 20px; margin: 0 10px;"></span>
+            <a href="/ui/orders" class="landing-link">Orders</a>
+            <a href="/ui/reference" class="landing-link">Reference</a>
+            <a href="/agent" class="landing-link">Agent</a>
+            <a href="/dashboard" class="landing-link" style="color: #0071e3; font-weight: 600;">Dashboard</a>
+        </div>
+        <div
+            style="font-size: 0.8rem; color: #a1a1a6; border: 1px solid rgba(255,255,255,0.2); padding: 5px 10px; border-radius: 20px;">
+            Powered by IBM watsonx
+        </div>
+    </nav>
+
+    <!-- [B] Hero Section -->
+    <section id="overview" class="hero-section">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">Agentic AI to Protect VIP Deliveries<br>Before They Fail</h1>
+                <p class="hero-subtitle">Built for SME supply chain & operations teams who can’t afford SLA failures on
+                    VIP orders.</p>
+                <div>
+                    <a href="#demo" class="cta-button">Try Live Agent</a>
+                    <a href="#architecture" class="cta-button cta-secondary">View Architecture</a>
+                </div>
+            </div>
+            <div class="hero-image-container">
+                <img src="/static/images/supply_chain_hero_3d.png" alt="Supply Chain Orchestration" class="hero-image">
+            </div>
+        </div>
+    </section>
+
+    <!-- [C] KPI / Impact Section -->
+    <section class="landing-section">
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-value">↓ 40%</div>
+                <div class="kpi-label">VIP Late Deliveries</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-value">Mins</div>
+                <div class="kpi-label">Time-To-Mitigation</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-value">80%</div>
+                <div class="kpi-label">Automation Coverage</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-value">↓ 50%</div>
+                <div class="kpi-label">Planner Workload</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- [D] How It Works -->
+    <section id="how-it-works" class="landing-section">
+        <h2 class="section-title" style="text-align: center;">How It Works</h2>
+        <div class="step-grid">
+            <div class="step-card">
+                <h3 style="color: #0071e3;">1. Risk Scanner</h3>
+                <p style="color: #a1a1a6;">Continuously monitors active orders, weather, traffic, and carrier
+                    reliability to flag high-risk shipments, especially VIP/high-value customers.</p>
+            </div>
+            <div class="step-card">
+                <h3 style="color: #0071e3;">2. Mitigation Planner</h3>
+                <p style="color: #a1a1a6;">Uses watsonx.ai to generate Fastest / Cheapest / Balanced options, then
+                    applies business rules: cost caps, VIP priority, confidence thresholds.</p>
+            </div>
+            <div class="step-card">
+                <h3 style="color: #0071e3;">3. Execution Agent</h3>
+                <p style="color: #a1a1a6;">Executes the approved plan, updates carriers, notifies ops/sales/customers,
+                    and logs an auditable decision trail.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- [E] Live Demo / Agent Console -->
+    <section id="demo" class="landing-section">
+        <h2 class="section-title">Agent Console</h2>
+        <div class="agent-console">
+            <div class="console-left">
+                <h3>Try the Live Orchestrator Agent</h3>
+                <p style="color: #a1a1a6; margin-bottom: 30px;">Use this agent to simulate disruptions, generate
+                    mitigation plans, and execute them end-to-end.</p>
+
+                <div style="margin-bottom: 20px;">
+                    <div style="font-weight: 600; margin-bottom: 10px; color: white;">Quick Prompts:</div>
+                    <div
+                        style="background: rgba(255,255,255,0.1); padding: 10px; border-radius: 8px; margin-bottom: 10px; cursor: pointer; font-size: 0.9rem;">
+                        "Scan all active shipments and show high-risk VIP orders."
+                    </div>
+                    <div
+                        style="background: rgba(255,255,255,0.1); padding: 10px; border-radius: 8px; margin-bottom: 10px; cursor: pointer; font-size: 0.9rem;">
+                        "For order AC-1001, generate mitigation options and recommend the best one."
+                    </div>
+                    <div
+                        style="background: rgba(255,255,255,0.1); padding: 10px; border-radius: 8px; cursor: pointer; font-size: 0.9rem;">
+                        "Execute the approved plan and log the action."
+                    </div>
+                </div>
+            </div>
+            <div class="console-right">
+                <div id="root" style="width: 100%; height: 100%;">
+                    <div
+                        style="display: flex; align-items: center; justify-content: center; height: 100%; color: #333; flex-direction: column;">
+                        <div class="loader"></div>
+                        <p style="margin-top: 10px; font-size: 0.9rem; color: #666;">Initializing Agent...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- [F] Scenarios -->
+    <section class="landing-section">
+        <h2 class="section-title">Scenarios</h2>
+        <div class="scenario-cards">
+            <div class="scenario-card">
+                <h4 style="color: white; margin-top: 0;">VIP Shipment at Risk</h4>
+                <p style="color: #a1a1a6; font-size: 0.9rem;">Rain + traffic + low reliability carrier. Agent chooses
+                    FASTEST option for VIP within cost cap.</p>
+            </div>
+            <div class="scenario-card">
+                <h4 style="color: white; margin-top: 0;">Standard Customer</h4>
+                <p style="color: #a1a1a6; font-size: 0.9rem;">Agent picks BALANCED or CHEAPEST option and sends clear
+                    delay notification.</p>
+            </div>
+            <div class="scenario-card">
+                <h4 style="color: white; margin-top: 0;">Multi-Order Event</h4>
+                <p style="color: #a1a1a6; font-size: 0.9rem;">Agent scans all orders, prioritizes VIPs, stages others
+                    for manual review.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- [G] Architecture -->
+    <section id="architecture" class="landing-section">
+        <div class="tech-section">
+            <h2 class="section-title">Architecture Overview</h2>
+            <div style="display: flex; gap: 40px; align-items: center;">
+                <div
+                    style="flex: 1; font-family: monospace; background: rgba(0,0,0,0.3); padding: 20px; border-radius: 12px; color: #00ff00;">
+                    [Frontend Landing] <-> [Agent Chat (Orchestrate)]<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;v<br>
+                        [Backend FastAPI] <-> [IBM watsonx.ai]<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|<br>
+                            [Risk Engine] -> [Policy Engine]
+                </div>
+                <div style="flex: 1;">
+                    <ul style="color: #a1a1a6; line-height: 1.8;">
+                        <li>All automation goes through <strong>IBM watsonx Orchestrate</strong> tools</li>
+                        <li>LLM outputs strictly validated JSON, not hallucinated actions</li>
+                        <li>Policy engine enforces cost caps, VIP rules, confidence limits</li>
+                        <li>Audit log for every decision</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- [H] IBM Tech -->
+    <section class="landing-section">
+        <h2 class="section-title">IBM Technology Stack</h2>
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;">
+            <div class="step-card">
+                <h3 style="color: white;">watsonx Orchestrate</h3>
+                <p style="color: #a1a1a6;">Powers the agentic workflow, tool execution, and conversational interface.
+                </p>
+            </div>
+            <div class="step-card">
+                <h3 style="color: white;">watsonx.ai</h3>
+                <p style="color: #a1a1a6;">Provides the prescriptive intelligence for generating mitigation plans.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- [J] Footer -->
+    <footer class="footer" style="border-top: 1px solid rgba(255,255,255,0.1); margin-top: 80px;">
+        <p>Acme Supply Chain Orchestrator • Hackathon Prototype</p>
+        <p style="font-size: 0.8rem; opacity: 0.6;">Not for production use.</p>
+        script.addEventListener('load', function () {
+        wxoLoader.init();
+        });
+        document.head.appendChild(script);
+        }, 0);
+        </script>
+</body>
+
+</html>

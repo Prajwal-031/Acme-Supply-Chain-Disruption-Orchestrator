@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Reference Data - Acme Orchestrator{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">Reference Data</h1>
+    <p class="page-subtitle">Network configuration and partner details</p>
+</div>
+
+<h2 style="margin-top: 40px; margin-bottom: 20px;">Carriers</h2>
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Reliability</th>
+                <th>Avg Lead Time</th>
+                <th>Cost Multiplier</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for carrier in data.carriers %}
+            <tr>
+                <td>{{ carrier.name }}</td>
+                <td>{{ (carrier.reliability * 100)|round|int }}%</td>
+                <td>{{ carrier.avg_lead_time_days }} days</td>
+                <td>x{{ carrier.cost_multiplier }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<h2 style="margin-top: 40px; margin-bottom: 20px;">Warehouses</h2>
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Location</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for wh in data.warehouses %}
+            <tr>
+                <td>{{ wh.name }}</td>
+                <td>{{ wh.location }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

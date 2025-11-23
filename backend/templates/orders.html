@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Orders - Acme Orchestrator{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">Active Orders</h1>
+    <p class="page-subtitle">Real-time tracking of customer orders</p>
+</div>
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Destination</th>
+                <th>Promised Date</th>
+                <th>Carrier</th>
+                <th>Value</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in orders %}
+            <tr>
+                <td>{{ order.order_id }}</td>
+                <td>
+                    <span
+                        class="badge {% if order.customer_type == 'VIP' %}badge-vip{% else %}badge-standard{% endif %}">
+                        {{ order.customer_type }}
+                    </span>
+                </td>
+                <td>{{ order.destination }}</td>
+                <td>{{ order.promised_date }}</td>
+                <td>{{ order.current_carrier }}</td>
+                <td>${{ order.value }}</td>
+                <td>
+                    <!-- Placeholder for future actions -->
+                    <a href="#" style="color: var(--primary-color); text-decoration: none; font-weight: 500;">View
+                        Risk</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

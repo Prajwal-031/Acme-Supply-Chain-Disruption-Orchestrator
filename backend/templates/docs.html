@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block title %}API Documentation - Acme Orchestrator{% endblock %}
+
+{% block content %}
+<div style="height: calc(100vh - 140px); margin: -20px; border-radius: 0 0 12px 12px; overflow: hidden;">
+    <iframe src="/api/docs" style="width: 100%; height: 100%; border: none;"></iframe>
+</div>
+{% endblock %}
